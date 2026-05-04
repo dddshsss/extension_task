@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Extension Assets</title>
+    <!-- Подключаем твой CSS -->
+    <link rel="stylesheet" href="./styles/github-style.css">
+    <style>
+        /* Добавим базовые стили, чтобы было похоже на VS Code */
+        body { font-family: sans-serif; }
+        .vscode-body { padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Имитируем контейнер превью VS Code -->
+    <div class="vscode-body">
+        <h1>Тест заголовка H1</h1>
+        <p>Это обычный параграф.</p>
+
+        <blockquote>Цитата с левой синей полосой.</blockquote>
+
+        <div class="alert">
+            Это кастомный блок alert. Должен иметь жёлтый фон.
+        </div>
+
+        <details class="spoiler">
+            <summary>Заголовок спойлера</summary>
+            <div class="spoiler-content">
+                Скрытый контент. При открытии должна быть анимация.
+            </div>
+        </details>
+
+        <pre><code class="language-javascript">console.log("Test code block");</code></pre>
+
+        <!-- Сюда Mermaid отрисует диаграмму -->
+        <div class="mermaid">
+            graph TD;
+                A[Start] --> B{Decision};
+                B -->|Yes| C[OK];
+                B -->|No| D[Fail];
+        </div>
+    </div>
+
+    <!-- Сначала Mermaid, потом твой скрипт -->
+    <script src="./scripts/mermaid.min.js"></script>
+    <script>
+        // Инициализация Mermaid
+        mermaid.initialize({ startOnLoad: false });
+        mermaid.run();
+    </script>
+
+    <!-- Твой скрипт для интерактивности -->
+    <script src="./scripts/preview.js"></script>
+
+</body>
+</html>
